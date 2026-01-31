@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Sneha ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("https://media.tenor.com/7n2Q7f8sZP0AAAAC/cute-cat.gif") center/cover no-repeat;
+}
+
+/* Soft overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.65);
+}
+
+/* Phone */
+.phone {
+    position: relative;
+    width: 350px;
+    height: 600px;
+    background: #ece5dd;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 1;
+}
+
+/* Header */
+.header {
+    background: #075e54;
+    color: white;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.header img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.info {
+    font-size: 14px;
+}
+
+.status {
+    font-size: 11px;
+    color: #c8e6c9;
+}
+
+/* Chat */
+.chat {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Messages */
+.msg {
+    max-width: 75%;
+    padding: 10px 14px;
+    margin: 6px 0;
+    border-radius: 15px;
+    font-size: 14px;
+    animation: fadeIn 0.5s ease;
+}
+
+.me {
+    background: #dcf8c6;
+    align-self: flex-end;
+    border-bottom-right-radius: 3px;
+}
+
+.her {
+    background: white;
+    align-self: flex-start;
+    border-bottom-left-radius: 3px;
+}
+
+/* Typing */
+.typing {
+    font-size: 12px;
+    color: #555;
+    margin-left: 6px;
+    animation: blink 1.4s infinite;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    font-size: 11px;
+    padding: 6px;
+    color: #555;
+}
+
+/* Button */
+button {
+    border: none;
+    background: #ff5e78;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-110vh); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes blink {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+    <div class="header">
+        <img src="https://i.imgur.com/7yUvePI.jpg">
+        <div class="info">
+            <strong>Sneha 🐱</strong><br>
+            <span class="status" id="status">online</span>
+        </div>
+    </div>
+
+    <div class="chat" id="chat">
+        <div class="msg me">Hey Sneha… 🥺</div>
+        <div class="msg me">Please thoda sa baat sun lo…</div>
+        <div class="typing" id="typing">Sneha is typing…</div>
+    </div>
+
+    <div class="footer">Made with ❤️ by you</div>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const typing = document.getElementById("typing");
+const status = document.getElementById("status");
+
+/* Fake typing + replies */
+setTimeout(() => {
+    typing.remove();
+    chat.innerHTML += `<div class="msg her">😠</div>`;
+}, 2000);
+
+setTimeout(() => {
+    chat.innerHTML += `<div class="msg me">Mujhse galti ho gayi…</div>`;
+}, 3500);
+
+setTimeout(() => {
+    chat.innerHTML += `<div class="msg me">Par meri niyat kabhi tumhe hurt karne ki nahi thi 💔</div>`;
+}, 5200);
+
+setTimeout(() => {
+    chat.innerHTML += `<div class="msg me">Tum meri duniya ho Sneha ❤️</div>`;
+}, 7200);
+
+setTimeout(() => {
+    chat.innerHTML += `<div class="msg me">Please ek chance aur de do 🥺🌹</div>`;
+}, 9200);
+
+setTimeout(() => {
+    chat.innerHTML += `
+    <div class="msg her">
+        <button onclick="forgive()">Theek hai… 💖</button>
+    </div>`;
+}, 11000);
+
+/* Forgive */
+function forgive() {
+    chat.innerHTML += `<div class="msg her">Par dobara aisa mat karna 😌</div>`;
+    chat.innerHTML += `<div class="msg me">Promise 🤞 I love you ❤️</div>`;
+}
+
+/* Online / last seen effect */
+setInterval(() => {
+    status.innerText = status.innerText === "online" ? "typing…" : "online";
+}, 3000);
+
+/* Floating hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 800);
+</script>
+
+</body>
+  </html>
