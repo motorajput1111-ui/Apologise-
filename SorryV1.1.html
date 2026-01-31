@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Really Sorry</title>
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(120deg,#fbc2eb,#a6c1ee);
+    color:#333;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+.card{
+    background:rgba(255,255,255,0.65);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:20px;
+    width:90%;
+    max-width:420px;
+    text-align:center;
+    animation:fade 1.5s;
+}
+h1{
+    font-size:25px;
+    margin-bottom:10px;
+}
+p{
+    font-size:15px;
+    line-height:1.8;
+}
+.heart{
+    font-size:38px;
+    animation:beat 1.4s infinite;
+}
+button{
+    margin-top:18px;
+    padding:10px 26px;
+    border:none;
+    border-radius:25px;
+    background:#ff7aa2;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+}
+button:hover{
+    background:#ff5f8f;
+}
+.hidden{display:none;}
+
+.secret{
+    font-size:12px;
+    margin-top:15px;
+    opacity:0.6;
+    cursor:pointer;
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+}
+@keyframes fade{
+    from{opacity:0;transform:translateY(25px);}
+    to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="p1">
+    <div class="heart">❤️</div>
+    <h1>Hey…</h1>
+    <p>
+        When you proposed me,<br>
+        it honestly touched my heart.<br>
+        Anyone would feel special<br>
+        being loved like that.
+    </p>
+    <button onclick="next()">Next</button>
+</div>
+
+<div class="card hidden" id="p2">
+    <h1>You matter 🌷</h1>
+    <p>
+        You are kind,<br>
+        genuine and rare.<br><br>
+        You deserve someone<br>
+        who can choose you<br>
+        without hesitation.
+    </p>
+    <button onclick="next()">Next</button>
+</div>
+
+<div class="card hidden" id="p3">
+    <h1>I’m really sorry 💔</h1>
+    <p>
+        I wish I could say yes…<br>
+        but I can’t accept your proposal.<br><br>
+        Not because you lack anything,<br>
+        but because my heart<br>
+        isn’t ready to be someone’s girlfriend.
+    </p>
+    <button onclick="next()">Next</button>
+</div>
+
+<div class="card hidden" id="p4">
+    <h1>One small request 🎧</h1>
+    <p>
+        When it feels heavy,<br>
+        listen to this song once.<br><br>
+        <b>“I Wanna Be Yours”</b><br>
+        – Arctic Monkeys
+    </p>
+    <p style="font-size:13px;opacity:0.7;">
+        It says the things<br>
+        I couldn’t.
+    </p>
+    <button onclick="next()">Next</button>
+</div>
+
+<div class="card hidden" id="p5">
+    <h1>Thank you 🤍</h1>
+    <p>
+        Thank you for understanding.<br>
+        Thank you for caring.<br><br>
+        I hope someday,<br>
+        love finds you gently.
+    </p>
+    <div class="secret" onclick="secret()">tap here</div>
+</div>
+
+<div class="card hidden" id="secret">
+    <h1>Secret 🌙</h1>
+    <p>
+        Somewhere in another universe,<br>
+        maybe timing was kinder…<br><br>
+        and I said yes.
+    </p>
+    <div class="heart">🌹</div>
+</div>
+
+<script>
+let i=1;
+function next(){
+    document.getElementById("p"+i).classList.add("hidden");
+    i++;
+    document.getElementById("p"+i).classList.remove("hidden");
+}
+function secret(){
+    document.getElementById("p5").classList.add("hidden");
+    document.getElementById("secret").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
